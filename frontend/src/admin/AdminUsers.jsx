@@ -18,7 +18,7 @@ const AdminUsers = () => {
 
   return (
     <div style={containerStyle}>
-      <h2 style={{ color: '#f97316', marginBottom: '20px' }}>User Directory</h2>
+      <h2 style={{ color: 'var(--text)', marginBottom: '20px' }}>User Directory</h2>
       <div style={{ overflowX: 'auto' }}>
         <table style={tableStyle}>
           <thead>
@@ -37,7 +37,7 @@ const AdminUsers = () => {
                 <td style={tdStyle}>{u.name}</td>
                 <td style={tdStyle}>{u.email}</td>
                 <td style={tdStyle}>
-                  <span style={{ background: u.role === 'admin' ? 'rgba(234,88,12,0.2)' : 'rgba(16,185,129,0.2)', color: u.role === 'admin' ? '#f97316' : '#10b981', padding: '4px 8px', borderRadius: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}>
+                  <span style={{ background: u.role === 'admin' ? 'var(--accent-tint)' : 'var(--surface-muted)', color: u.role === 'admin' ? 'var(--accent)' : 'var(--text-secondary)', padding: '4px 10px', borderRadius: '999px', fontSize: '0.85rem', fontWeight: 'bold' }}>
                     {u.role.toUpperCase()}
                   </span>
                 </td>
@@ -51,10 +51,10 @@ const AdminUsers = () => {
   );
 };
 
-const containerStyle = { maxWidth: '1200px', margin: '40px auto', padding: '30px', background: '#18181b', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', color: '#fafafa' };
+const containerStyle = { maxWidth: '1200px', margin: '40px auto', padding: '30px', background: 'var(--surface)', borderRadius: '12px', border: '1px solid var(--border)', color: 'var(--text)' };
 const tableStyle = { width: '100%', borderCollapse: 'collapse' };
-const rowStyle = { borderBottom: '1px solid rgba(255,255,255,0.1)' };
-const thStyle = { padding: '15px', textAlign: 'left', color: '#a1a1aa', fontSize: '0.9rem' };
+const rowStyle = { borderBottom: '1px solid var(--border)' };
+const thStyle = { padding: '15px', textAlign: 'left', color: 'var(--text-secondary)', fontSize: '0.9rem' };
 const tdStyle = { padding: '15px', textAlign: 'left' };
 
 export default AdminUsers;

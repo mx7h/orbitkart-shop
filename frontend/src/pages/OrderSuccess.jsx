@@ -2,24 +2,25 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const OrderSuccess = () => {
-  const containerStyle = {
-    maxWidth: '600px',
-    margin: '50px auto',
-    padding: '50px 30px',
-    background: '#18181b',
-    borderRadius: '16px',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
-    boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
-    textAlign: 'center'
-  };
-
   return (
-    <div style={containerStyle}>
-      <h2 style={{ fontSize: '2.5rem', marginBottom: '20px', color: '#10b981' }}>Payment Successful!</h2>
-      <p style={{ color: '#a1a1aa', fontSize: '1.2rem', marginBottom: '40px' }}>
-        Thank you for your order. We have securely received your payment and will process your shipment shortly.
+    <div className="card" style={{ maxWidth: '560px', margin: '32px auto', padding: '48px 32px', textAlign: 'center' }}>
+      <div aria-hidden="true" style={{
+        width: '64px', height: '64px', margin: '0 auto 20px', borderRadius: '50%',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: 'var(--success-tint)', color: 'var(--success)'
+      }}>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+      <h2 style={{ marginBottom: '12px' }}>Payment successful</h2>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', marginBottom: '32px', maxWidth: '42ch', marginLeft: 'auto', marginRight: 'auto' }}>
+        Thank you for your order. We've received your payment and will start preparing your shipment shortly.
       </p>
-      <Link to="/shop" className="btn">Continue Shopping</Link>
+      <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+        <Link to="/profile" className="btn btn-secondary">View my orders</Link>
+        <Link to="/shop" className="btn">Continue shopping</Link>
+      </div>
     </div>
   );
 };

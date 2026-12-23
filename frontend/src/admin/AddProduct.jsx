@@ -52,8 +52,8 @@ const AddProduct = () => {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', background: '#18181b', padding: '40px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-      <h2 style={{ color: '#f97316', marginBottom: '20px' }}>Add New Product</h2>
+    <div style={{ maxWidth: '600px', margin: '40px auto', background: 'var(--surface)', padding: '40px', borderRadius: '12px', border: '1px solid var(--border)' }}>
+      <h2 style={{ color: 'var(--text)', marginBottom: '20px' }}>Add New Product</h2>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         <input 
           type="text" placeholder="Product Name" required 
@@ -81,12 +81,12 @@ const AddProduct = () => {
           style={inputStyle} 
         />
         
-        <div style={{ padding: '15px', border: '1px dashed #f97316', borderRadius: '8px' }}>
-          <label style={{ display: 'block', marginBottom: '10px', color: '#a1a1aa' }}>Upload Product Image (Cloudinary)</label>
+        <div style={{ padding: '15px', border: '1.5px dashed var(--border-strong)', borderRadius: '8px' }}>
+          <label style={{ display: 'block', marginBottom: '10px', color: 'var(--text-secondary)' }}>Upload Product Image (Cloudinary)</label>
           <input 
             type="file" accept="image/*" required 
             onChange={(e) => setImage(e.target.files[0])} 
-            style={{ color: '#fff' }}
+            style={{ color: 'var(--text)' }}
           />
         </div>
 
@@ -99,12 +99,15 @@ const AddProduct = () => {
 };
 
 const inputStyle = {
-  padding: '12px',
-  background: '#09090b',
-  border: '1px solid #27272a',
-  borderRadius: '6px',
-  color: '#fff',
+  width: '100%',
+  minHeight: '46px',
+  padding: '12px 14px',
+  background: 'var(--surface)',
+  border: '1px solid var(--border-strong)',
+  borderRadius: '8px',
+  color: 'var(--text)',
   fontSize: '15px',
+  fontFamily: 'inherit',
   outline: 'none'
 };
 

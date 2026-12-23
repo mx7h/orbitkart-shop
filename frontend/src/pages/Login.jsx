@@ -32,11 +32,18 @@ const Login = () => {
   return (
     <div className="auth-container">
       <form onSubmit={handleSubmit} className="auth-form">
-        <h2>Login</h2>
-        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <button type="submit" className="btn">Login</button>
-        <p>Don't have an account? <Link to="/register">Register</Link></p>
+        <h2>Welcome back</h2>
+        <p className="auth-subtitle">Log in to track orders and check out faster.</p>
+        <div>
+          <label htmlFor="login-email" className="field-label">Email</label>
+          <input id="login-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div>
+          <label htmlFor="login-password" className="field-label">Password</label>
+          <input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </div>
+        <button type="submit" className="btn">Log in</button>
+        <p className="auth-switch">New to OrbitKart? <Link to="/register">Create an account</Link></p>
       </form>
     </div>
   );

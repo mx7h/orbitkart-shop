@@ -16,36 +16,43 @@ const features = [
   },
 ];
 
-const cardStyle = {
-  background: '#18181b',
-  borderRadius: '16px',
-  border: '1px solid rgba(255, 255, 255, 0.05)',
-  boxShadow: '0 10px 40px rgba(0,0,0,0.5)'
-};
-
 const About = () => {
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-      <div style={{ ...cardStyle, padding: '40px', marginBottom: '30px' }}>
-        <h2 style={{ fontSize: '2.5rem', marginBottom: '15px', color: '#fff' }}>About OrbitKart</h2>
-        <p style={{ color: '#a1a1aa', fontSize: '1.2rem', lineHeight: '1.8' }}>
+    <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+      <section className="card" style={{ padding: 'clamp(28px, 5vw, 56px)', marginBottom: '32px' }}>
+        <span className="hero-eyebrow" style={{
+          display: 'inline-flex', padding: '4px 12px', borderRadius: '999px',
+          background: 'var(--accent-tint)', color: 'var(--accent)', fontSize: '13px', fontWeight: 600, marginBottom: '16px'
+        }}>
+          About OrbitKart
+        </span>
+        <h1 style={{ maxWidth: '18ch' }}>Shopping that stays simple.</h1>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem', maxWidth: '60ch' }}>
           OrbitKart is an online store built around a straightforward experience: find what you need,
           add it to your cart, and check out securely in a few steps.
         </p>
-      </div>
+      </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '30px' }}>
+      <h2 style={{ marginBottom: '20px' }}>What you can expect</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '32px' }}>
         {features.map((f) => (
-          <div key={f.title} style={{ ...cardStyle, padding: '25px' }}>
-            <h4 style={{ color: '#f97316', marginBottom: '10px' }}>{f.title}</h4>
-            <p style={{ color: '#a1a1aa', lineHeight: '1.7' }}>{f.text}</p>
+          <div key={f.title} className="card" style={{ padding: '24px' }}>
+            <h3 style={{ fontSize: '1.1rem', marginBottom: '8px' }}>{f.title}</h3>
+            <p style={{ color: 'var(--text-secondary)' }}>{f.text}</p>
           </div>
         ))}
       </div>
 
-      <div style={{ textAlign: 'center' }}>
+      <section className="card" style={{
+        padding: '24px 28px', display: 'flex', flexWrap: 'wrap', gap: '16px',
+        alignItems: 'center', justifyContent: 'space-between'
+      }}>
+        <div>
+          <h3 style={{ fontSize: '1.1rem', marginBottom: '4px' }}>Ready to start?</h3>
+          <p style={{ color: 'var(--text-secondary)' }}>Questions about returns? Read our <Link to="/return" style={{ color: 'var(--accent)', fontWeight: 600 }}>return policy</Link>.</p>
+        </div>
         <Link to="/shop" className="btn">Browse the shop</Link>
-      </div>
+      </section>
     </div>
   );
 };

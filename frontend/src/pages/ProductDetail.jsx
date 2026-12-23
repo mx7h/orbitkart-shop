@@ -15,7 +15,7 @@ const ProductDetail = () => {
       try {
         const res = await fetch(`/api/products/${id}`);
         const data = await res.json();
-        setProduct(data);
+        setProduct(res.ok ? data : null);
       } catch (error) {
         console.error(error);
       } finally {
@@ -38,47 +38,63 @@ const ProductDetail = () => {
     }
   };
 
-  if (loading) return <div style={{ textAlign: 'center', margin: '100px', color: '#f97316' }}>Loading Product...</div>;
-  if (!product) return <div style={{ textAlign: 'center', margin: '100px', color: '#ef4444' }}>Product Not Found</div>;
+  if (loading) {
+    return (
+      <div className="state" role="status">
+        <div className="spinner" aria-hidden="true"></div>
+        <span>Loading product…</span>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="state" role="alert">
+        <p className="state-title">Product not found</p>
+        <p>It may have been removed or the link is incorrect.</p>
+        <Link to="/shop" className="btn btn-secondary">Back to shop</Link>
+      </div>
+    );
+  }
+
+  const inStock = product.stock > 0;
 
   return (
-    <div className="product-detail-wrapper" style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-      
-      {/* Breadcrumb Navigation */}
-      <div style={{ color: '#a1a1aa', marginBottom: '20px', fontSize: '0.95rem' }}>
-        <Link to="/" style={{ color: '#f97316' }}>Home</Link> / <Link to="/shop" style={{ color: '#f97316' }}>Shop</Link> / {product.category} / <span style={{ color: '#fff' }}>{product.name}</span>
-      </div>
+    <div className="product-detail-wrapper">
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link to="/shop">Shop</Link>
+        <span aria-hidden="true">/</span>
+        <span>{product.category}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
 
       <div className="product-detail">
-        {/* Left Side: Image */}
         <div className="detail-image-container">
           <img src={product.imageUrl} alt={product.name} className="detail-image" />
         </div>
 
-        {/* Right Side: Information Block */}
         <div className="detail-info">
-          
-          <h2 style={{ fontSize: '2.8rem', marginBottom: '10px' }}>{product.name}</h2>
+          <span className="product-category">{product.category}</span>
+          <h2>{product.name}</h2>
+          <p className="detail-price">₹{product.price.toFixed(2)}</p>
 
-          <p className="detail-price" style={{ fontSize: '2.5rem', margin: '15px 0' }}>₹{product.price.toFixed(2)}</p>
+          <span className={`badge stock-badge ${inStock ? 'in-stock' : 'out-stock'}`}>
+            {inStock ? `In stock · ${product.stock} available` : 'Out of stock'}
+          </span>
 
-          {/* Description */}
-          <div style={{ marginBottom: '25px' }}>
-            <h4 style={{ color: '#fff', marginBottom: '10px' }}>Product Description</h4>
-            <p style={{ color: '#a1a1aa', lineHeight: '1.8' }}>{product.description}</p>
+          <div>
+            <h4 className="detail-section-title">Description</h4>
+            <p className="detail-description">{product.description}</p>
           </div>
 
-          {/* Cart & Stock Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <button onClick={handleAddToCart} className="btn" style={{ flexGrow: '1', padding: '18px', fontSize: '1.2rem' }}>
-              Add to Shopping Cart
+          <div className="detail-actions">
+            <button onClick={handleAddToCart} className="btn" disabled={!inStock}>
+              {inStock ? 'Add to cart' : 'Currently unavailable'}
             </button>
           </div>
-          
-          <p style={{ marginTop: '20px', color: product.stock > 0 ? '#10b981' : '#ef4444', fontWeight: '600' }}>
-            {product.stock > 0 ? `● In Stock (${product.stock} units available)` : `● Temporarily Out of Stock`}
-          </p>
-
         </div>
       </div>
     </div>

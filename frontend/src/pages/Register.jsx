@@ -34,12 +34,22 @@ const Register = () => {
   return (
     <div className="auth-container">
       <form onSubmit={handleSubmit} className="auth-form">
-        <h2>Register</h2>
-        <input type="text" placeholder="Full Name" value={name} onChange={(e) => setName(e.target.value)} required />
-        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <button type="submit" className="btn">Register</button>
-        <p>Already have an account? <Link to="/login">Login</Link></p>
+        <h2>Create your account</h2>
+        <p className="auth-subtitle">It takes less than a minute.</p>
+        <div>
+          <label htmlFor="reg-name" className="field-label">Full name</label>
+          <input id="reg-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required />
+        </div>
+        <div>
+          <label htmlFor="reg-email" className="field-label">Email</label>
+          <input id="reg-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div>
+          <label htmlFor="reg-password" className="field-label">Password</label>
+          <input id="reg-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </div>
+        <button type="submit" className="btn">Create account</button>
+        <p className="auth-switch">Already have an account? <Link to="/login">Log in</Link></p>
       </form>
     </div>
   );

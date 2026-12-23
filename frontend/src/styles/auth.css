@@ -1,75 +1,45 @@
 .auth-container {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   min-height: 70vh;
+  padding-top: clamp(8px, 4vh, 48px);
 }
 
 .auth-form {
-  background: #18181b;
-  padding: 40px;
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
   width: 100%;
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  position: relative;
-  overflow: hidden;
-}
-
-.auth-form::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, #f97316, transparent);
-  animation: shimmer 3s infinite linear;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(50%); }
+  gap: var(--space-4);
+  padding: clamp(24px, 4vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .auth-form h2 {
-  text-align: center;
-  font-size: 2rem;
-  color: #fff;
-  margin-bottom: 10px;
+  font-size: 1.75rem;
+  margin-bottom: 0;
 }
 
-.auth-form input {
-  padding: 15px;
-  background: #09090b;
-  border: 1px solid #27272a;
-  border-radius: 8px;
+.auth-subtitle {
+  color: var(--text-secondary);
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.auth-form .btn { width: 100%; min-height: 48px; margin-top: var(--space-2); }
+
+.auth-switch {
+  text-align: center;
+  color: var(--text-secondary);
   font-size: 15px;
-  color: #fff;
-  outline: none;
-  transition: all 0.3s ease;
 }
 
-.auth-form input:focus {
-  border-color: #f97316;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
-}
-
-.auth-form p {
-  text-align: center;
-  margin-top: 15px;
-  color: #a1a1aa;
-}
-
-.auth-form a {
-  color: #f97316;
+.auth-switch a {
+  color: var(--accent);
   font-weight: 600;
 }
 
-.auth-form a:hover {
-  text-decoration: underline;
-}
+.auth-switch a:hover { color: var(--accent-hover); text-decoration: underline; }
